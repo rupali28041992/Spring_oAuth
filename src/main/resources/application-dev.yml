@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:db2://localhost:50000/SEPADB
+    username: db2admin
+    password: changeme
+
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+logging:
+  level:
+    root: INFO
+    fr.allianz.sepa: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+

@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: sepaihmmdt-reference-service
+
+  # H2 In-Memory Database Configuration
+  datasource:
+    url: jdbc:h2:mem:employeedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+
+  # H2 Console (access at http://localhost:8081/h2-console)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop      # Creates tables on startup, drops on shutdown
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+# JWT Configuration
+# Employee Service = RESOURCE SERVER
+# Only needs the PUBLIC key to verify tokens signed by Auth Service
+# The SAME public key must be in Auth Service's application.yml
+jwt:
+  public-key: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAphDBgqCZq9QW241B98mkB4yzRvD8+4IbINKT2XIllCcs+IZmO2mzSo2bVGecfRn29vdSS8+ECgQmAJ2uFVRmXQe3jevSmkdqP+dghZJ+dcVBFPY9XYmQRHrWY41oEQVbWLXFIQ0xFjkaU8tvX3HsKpqDqoz5IB2saSiGhVEktHfYsLxyR0h0ehpFUY4dYEFivNREKF988mzHy7KoQf4jbz2BzcQuBnmT7msMIWivFxwCTS0k7jkbWd5m1wrLl9r1L56juB3kHHZvTrDdE1jVagny6m1JZuVRFqn5m42Uoz9CcDG2gCpAX4kymLldlRpo6ODH+4r/8bCIKdqRMNGW0wIDAQAB
+  expiration-ms: 3600000      # 1 hour
+  issuer: auth-service
+
+# Application Configuration
+server:
+  port: 8081
+  servlet:
+    context-path: /api
+
+# Logging
+logging:
+  level:
+    root: INFO
+    fr.allianz.sepa: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+

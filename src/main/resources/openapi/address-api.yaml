@@ -1,0 +1,165 @@
+openapi: 3.0.0
+info:
+  title: SEPA Reference Address Service API
+  version: 1.0.0
+  description: REST API for retrieving SEPA addresses from GU.GUTADT mainframe table
+
+servers:
+  - url: http://localhost:8080/api
+    description: Development Server
+
+paths:
+  /v1/address:
+    get:
+      summary: Get all addresses
+      description: Retrieve list of all addresses from the SEPA database
+      operationId: getAddressList
+      parameters:
+        - name: requestBody
+          in: body
+          description: Empty request body (ListeAdresseIn)
+          required: false
+          schema:
+            $ref: '#/components/schemas/ListeAdresseIn'
+      responses:
+        '200':
+          description: List of addresses retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdresseOut'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /v1/address/{id}:
+    get:
+      summary: Get address by ID
+      description: Retrieve a single address by its unique identifier
+      operationId: getAddressById
+      parameters:
+        - name: id
+          in: path
+          description: Address identifier (numAdresse)
+          required: true
+          schema:
+            type: string
+            example: "1"
+      responses:
+        '200':
+          description: Address retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdresseOut'
+        '400':
+          description: Bad request
+        '404':
+          description: Address not found
+        '500':
+          description: Internal server error
+
+components:
+  schemas:
+    ListeAdresseIn:
+      type: object
+      title: ListeAdresseIn
+      description: Empty request object for address list retrieval (implements Cloneable, Serializable)
+      properties:
+        serialVersionUID:
+          type: integer
+          format: int64
+          description: Serial version UID for serialization
+          example: -6996971424396237994
+
+    AdresseOut:
+      type: object
+      title: AdresseOut
+      description: Address response object from GU.GUTADT table
+      properties:
+        numAdresse:
+          type: string
+          description: Unique address identifier (NU_ADT)
+          example: "1"
+
+        codeTypeAdresse:
+          type: string
+          description: Address type code (CD_TYP_ADR_ADT) - 2=Mandate, 3=Standard
+          example: "3"
+          maxLength: 3
+
+        libelle:
+          type: string
+          description: Address description/label (LB_ADT)
+          example: "IART SOUSCRIPTION - PARTICULIERS ET PRO STANDARD"
+          maxLength: 70
+
+        nomCont:
+          type: string
+          description: Primary contact name (NOM_CONT_ADT)
+          example: "ALLIANZ"
+          maxLength: 26
+
+        auxNom:
+          type: string
+          description: Auxiliary contact name (AUX_NOM_ADT)
+          example: "IARD SOUSCRIPTION"
+          maxLength: 38
+
+        numVoie:
+          type: string
+          description: Street number (NU_VOIE_ADT)
+          example: "20"
+          maxLength: 5
+
+        codeTypeVoie:
+          type: string
+          description: Street type code (CD_TYP_VOIE_ADT) - PL, RUE, BD, AV, etc.
+          example: "PL"
+          maxLength: 4
+
+        nomVoie:
+          type: string
+          description: Street name (NOM_VOIE_ADT)
+          example: "DE SEINE"
+          maxLength: 32
+
+        auxVoie:
+          type: string
+          description: Additional street information (AUX_VOIE_ADT)
+          example: "TOUR NEPTUNE LA DEFENSE"
+          maxLength: 38
+
+        libLieudit:
+          type: string
+          description: Locality or area name (LB_LIEU_DIT_ADT)
+          example: "TSA 44010"
+          maxLength: 38
+
+        codePostal:
+          type: string
+          description: Postal code (CD_POST_ADT)
+          example: "92087"
+          maxLength: 9
+
+        nomCommune:
+          type: string
+          description: City/commune name (NOM_COMM_ADT)
+          example: "LA DEFENSE CEDEX"
+          maxLength: 38
+
+        codePays:
+          type: string
+          description: Country code (CD_PAYS_ADT) - ISO numeric format
+          example: "250"
+          maxLength: 3
+
+        libellePays:
+          type: string
+          description: Country name/label
+          example: "France"
+          maxLength: 50
+
