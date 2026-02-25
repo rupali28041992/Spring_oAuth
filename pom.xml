@@ -108,7 +108,7 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
-    </dependencies>
+git remote set-url spring_oauth https://github.com/rupali28041992/Spring_oAuth.git</dependencies>
 
     <build>
         <plugins>
